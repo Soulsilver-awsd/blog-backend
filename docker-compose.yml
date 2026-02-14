@@ -1,0 +1,31 @@
+# Use postgres/example user/password credentials
+
+services:
+
+  db:
+    image: postgres:16
+    container_name: blog_postgres
+    restart: always
+    # set shared memory limit when using docker compose
+    shm_size: 128mb
+    # or set shared memory limit when deploy via swarm stack
+    #volumes:
+    #  - type: tmpfs
+    #    target: /dev/shm
+    #    tmpfs:
+    #      size: 134217728 # 128*2^20 bytes = 128Mb
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./postgres_data:/var/lib/postresql/data
+
+  adminer:
+    image: adminer
+    container_name: blog_adminer
+    restart: always
+    ports:
+      - 8080:8080
